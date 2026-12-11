@@ -1,0 +1,50 @@
+name: bigdata-ml
+services:
+  namenode:
+    image: apache/hadoop:3
+    container_name: namenode
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports: ["9870:9870"]
+    env_file: ./config/hadoop.env
+    environment:
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
+    volumes:
+      - ./data:/data
+  datanode:
+    image: apache/hadoop:3
+    container_name: datanode
+    command: ["hdfs", "datanode"]
+    env_file: ./config/hadoop.env
+    depends_on: [namenode]
+  metastore:
+    image: apache/hive:3.1.3
+    container_name: metastore
+    environment:
+      SERVICE_NAME: metastore
+    ports: ["9083:9083"]
+    volumes:
+      - ./config/hive-site.xml:/opt/hive/conf/hive-site.xml
+    depends_on: [namenode]
+  hiveserver2:
+    image: apache/hive:3.1.3
+    container_name: hiveserver2
+    environment:
+      SERVICE_NAME: hiveserver2
+      IS_RESUME: "true"
+      SERVICE_OPTS: "-Dhive.metastore.uris=thrift://metastore:9083"
+    ports: ["10000:10000", "10002:10002"]
+    volumes:
+      - ./config/hive-site.xml:/opt/hive/conf/hive-site.xml
+      - ./hive:/opt/scripts/hive:ro
+    depends_on: [metastore]
+  zeppelin:
+    image: apache/zeppelin:0.12.0
+    container_name: zeppelin
+    ports: ["8080:8080", "4040:4040"]
+    environment:
+      SPARK_HOME: /opt/spark
+    volumes:
+      - ./tools/spark-3.5.3-bin-hadoop3:/opt/spark
+      - ./notebooks:/opt/zeppelin/notebook
+    depends_on: [hiveserver2]
