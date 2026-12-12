@@ -1,0 +1,97 @@
+{
+  "paragraphs": [
+    {
+      "text": "%spark.pyspark\r\nprint(spark.version)\r\nspark.sql(\"SHOW DATABASES\").show()",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 21:17:15.953",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true,
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "3.5.3\n+---------+\n|namespace|\n+---------+\n|  default|\n| telco_db|\n+---------+\n\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797022643845_1934206516",
+      "id": "paragraph_1797022643845_1934206516",
+      "dateCreated": "2026-12-11 20:57:23.849",
+      "dateStarted": "2026-12-11 21:17:15.997",
+      "dateFinished": "2026-12-11 21:18:42.663",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.pyspark\nimport numpy\nfrom pyspark.ml.feature import VectorAssembler\nprint(\"ML OK\")",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 21:20:52.357",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true,
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "ML OK\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {},
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797024035251_609670642",
+      "id": "paragraph_1797024035251_609670642",
+      "dateCreated": "2026-12-11 21:20:35.251",
+      "dateStarted": "2026-12-11 21:20:52.380",
+      "dateFinished": "2026-12-11 21:20:53.540",
+      "status": "FINISHED"
+    }
+  ],
+  "name": "01_Environment_Setup",
+  "id": "2N9W54K5E",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.12.0",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {
+    "isRunning": false
+  }
+}

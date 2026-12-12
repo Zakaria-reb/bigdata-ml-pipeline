@@ -1,1 +1,5 @@
-!.gitkeep
+tools/
+hive-data*/
+*.tgz
+*.log
+.ipynb_checkpoints/

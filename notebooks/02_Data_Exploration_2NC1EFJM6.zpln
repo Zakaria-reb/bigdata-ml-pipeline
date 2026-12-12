@@ -1,0 +1,425 @@
+{
+  "paragraphs": [
+    {
+      "text": "%spark.pyspark\r\nfrom pyspark.sql import functions as F\r\nraw \u003d spark.table(\"telco_db.customers_raw\").filter(F.col(\"customerID\") !\u003d \"customerID\")\r\nprint(\"lignes :\", raw.count())\r\nprint(\"doublons customerID :\", raw.count() - raw.dropDuplicates([\"customerID\"]).count())\r\nraw.printSchema()\r\nz.show(raw.limit(10))",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 21:32:25.834",
+      "progress": 100,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {
+          "1": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "lineChart": {
+                  "rotate": {
+                    "degree": "-45"
+                  },
+                  "xLabelStatus": "default",
+                  "forceY": false,
+                  "lineWithFocus": false,
+                  "isDateFormat": false,
+                  "dateFormat": ""
+                },
+                "multiBarChart": {
+                  "rotate": {
+                    "degree": "-45"
+                  },
+                  "xLabelStatus": "default",
+                  "stacked": false
+                }
+              },
+              "keys": [
+                {
+                  "name": "customerid",
+                  "index": 0.0,
+                  "aggr": "sum"
+                }
+              ],
+              "groups": [],
+              "values": [
+                {
+                  "name": "gender",
+                  "index": 1.0,
+                  "aggr": "sum"
+                }
+              ]
+            }
+          }
+        },
+        "enabled": true,
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "lignes : 7043\ndoublons customerID : 0\nroot\n |-- customerid: string (nullable \u003d true)\n |-- gender: string (nullable \u003d true)\n |-- seniorcitizen: string (nullable \u003d true)\n |-- partner: string (nullable \u003d true)\n |-- dependents: string (nullable \u003d true)\n |-- tenure: string (nullable \u003d true)\n |-- phoneservice: string (nullable \u003d true)\n |-- multiplelines: string (nullable \u003d true)\n |-- internetservice: string (nullable \u003d true)\n |-- onlinesecurity: string (nullable \u003d true)\n |-- onlinebackup: string (nullable \u003d true)\n |-- deviceprotection: string (nullable \u003d true)\n |-- techsupport: string (nullable \u003d true)\n |-- streamingtv: string (nullable \u003d true)\n |-- streamingmovies: string (nullable \u003d true)\n |-- contract: string (nullable \u003d true)\n |-- paperlessbilling: string (nullable \u003d true)\n |-- paymentmethod: string (nullable \u003d true)\n |-- monthlycharges: string (nullable \u003d true)\n |-- totalcharges: string (nullable \u003d true)\n |-- churn: string (nullable \u003d true)\n\n"
+          },
+          {
+            "type": "TABLE",
+            "data": "customerid\tgender\tseniorcitizen\tpartner\tdependents\ttenure\tphoneservice\tmultiplelines\tinternetservice\tonlinesecurity\tonlinebackup\tdeviceprotection\ttechsupport\tstreamingtv\tstreamingmovies\tcontract\tpaperlessbilling\tpaymentmethod\tmonthlycharges\ttotalcharges\tchurn\n7590-VHVEG\tFemale\t0\tYes\tNo\t1\tNo\tNo phone service\tDSL\tNo\tYes\tNo\tNo\tNo\tNo\tMonth-to-month\tYes\tElectronic check\t29.85\t29.85\tNo\n5575-GNVDE\tMale\t0\tNo\tNo\t34\tYes\tNo\tDSL\tYes\tNo\tYes\tNo\tNo\tNo\tOne year\tNo\tMailed check\t56.95\t1889.5\tNo\n3668-QPYBK\tMale\t0\tNo\tNo\t2\tYes\tNo\tDSL\tYes\tYes\tNo\tNo\tNo\tNo\tMonth-to-month\tYes\tMailed check\t53.85\t108.15\tYes\n7795-CFOCW\tMale\t0\tNo\tNo\t45\tNo\tNo phone service\tDSL\tYes\tNo\tYes\tYes\tNo\tNo\tOne year\tNo\tBank transfer (automatic)\t42.3\t1840.75\tNo\n9237-HQITU\tFemale\t0\tNo\tNo\t2\tYes\tNo\tFiber optic\tNo\tNo\tNo\tNo\tNo\tNo\tMonth-to-month\tYes\tElectronic check\t70.7\t151.65\tYes\n9305-CDSKC\tFemale\t0\tNo\tNo\t8\tYes\tYes\tFiber optic\tNo\tNo\tYes\tNo\tYes\tYes\tMonth-to-month\tYes\tElectronic check\t99.65\t820.5\tYes\n1452-KIOVK\tMale\t0\tNo\tYes\t22\tYes\tYes\tFiber optic\tNo\tYes\tNo\tNo\tYes\tNo\tMonth-to-month\tYes\tCredit card (automatic)\t89.1\t1949.4\tNo\n6713-OKOMC\tFemale\t0\tNo\tNo\t10\tNo\tNo phone service\tDSL\tYes\tNo\tNo\tNo\tNo\tNo\tMonth-to-month\tNo\tMailed check\t29.75\t301.9\tNo\n7892-POOKP\tFemale\t0\tYes\tNo\t28\tYes\tYes\tFiber optic\tNo\tNo\tYes\tYes\tYes\tYes\tMonth-to-month\tYes\tElectronic check\t104.8\t3046.05\tYes\n6388-TABGU\tMale\t0\tNo\tYes\t62\tYes\tNo\tDSL\tYes\tYes\tNo\tNo\tNo\tNo\tOne year\tNo\tBank transfer (automatic)\t56.15\t3487.95\tNo\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d0"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d1"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d2"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d3"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d4"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d5"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d6"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d7"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797023893028_2048888475",
+      "id": "paragraph_1797023893028_2048888475",
+      "dateCreated": "2026-12-11 21:18:13.029",
+      "dateStarted": "2026-12-11 21:22:25.003",
+      "dateFinished": "2026-12-11 21:22:40.678",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.pyspark\r\nblank \u003d [F.sum(F.when(F.col(c).isNull() | (F.trim(F.col(c)) \u003d\u003d \"\"), 1).otherwise(0)).alias(c) for c in raw.columns]\r\nz.show(raw.select(blank))",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 21:22:40.746",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true,
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "customerid\tgender\tseniorcitizen\tpartner\tdependents\ttenure\tphoneservice\tmultiplelines\tinternetservice\tonlinesecurity\tonlinebackup\tdeviceprotection\ttechsupport\tstreamingtv\tstreamingmovies\tcontract\tpaperlessbilling\tpaymentmethod\tmonthlycharges\ttotalcharges\tchurn\n0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t11\t0\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d8"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d9"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797023931491_1158996340",
+      "id": "paragraph_1797023931491_1158996340",
+      "dateCreated": "2026-12-11 21:18:51.492",
+      "dateStarted": "2026-12-11 21:22:40.765",
+      "dateFinished": "2026-12-11 21:22:48.223",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.sql\nSELECT Churn, COUNT(*) AS n FROM telco_db.customers_raw WHERE customerID \u003c\u003e \u0027customerID\u0027 GROUP BY Churn",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 21:22:48.278",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true,
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "Churn\tn\nNo\t5174\nYes\t1869\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d10"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d11"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797023948897_1923289477",
+      "id": "paragraph_1797023948897_1923289477",
+      "dateCreated": "2026-12-11 21:19:08.897",
+      "dateStarted": "2026-12-11 21:22:48.298",
+      "dateFinished": "2026-12-11 21:22:50.737",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.sql\nSELECT Contract, Churn, COUNT(*) AS n FROM telco_db.customers_raw WHERE customerID \u003c\u003e \u0027customerID\u0027 GROUP BY Contract, Churn",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 21:32:29.995",
+      "progress": 100,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "multiBarChart": {
+                  "rotate": {
+                    "degree": "-45"
+                  },
+                  "xLabelStatus": "default",
+                  "stacked": false
+                }
+              },
+              "keys": [
+                {
+                  "name": "Contract",
+                  "index": 0.0,
+                  "aggr": "sum"
+                }
+              ],
+              "groups": [],
+              "values": [
+                {
+                  "name": "Churn",
+                  "index": 1.0,
+                  "aggr": "sum"
+                }
+              ]
+            }
+          }
+        },
+        "enabled": true,
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "Contract\tChurn\tn\nMonth-to-month\tNo\t2220\nMonth-to-month\tYes\t1655\nTwo year\tYes\t48\nOne year\tNo\t1307\nOne year\tYes\t166\nTwo year\tNo\t1647\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d12"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d13"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797023970577_864560098",
+      "id": "paragraph_1797023970577_864560098",
+      "dateCreated": "2026-12-11 21:19:30.582",
+      "dateStarted": "2026-12-11 21:22:50.857",
+      "dateFinished": "2026-12-11 21:22:53.104",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.sql\nSELECT CASE WHEN CAST(tenure AS INT) \u003c 12 THEN \u00270-11\u0027\n            WHEN CAST(tenure AS INT) \u003c 24 THEN \u002712-23\u0027\n            WHEN CAST(tenure AS INT) \u003c 48 THEN \u002724-47\u0027\n            ELSE \u002748+\u0027 END AS tenure_bucket, Churn, COUNT(*) AS n\nFROM telco_db.customers_raw WHERE customerID \u003c\u003e \u0027customerID\u0027\nGROUP BY 1, Churn ORDER BY 1",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 21:30:12.751",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": false,
+              "setting": {
+                "multiBarChart": {
+                  "rotate": {
+                    "degree": "-45"
+                  },
+                  "xLabelStatus": "default",
+                  "stacked": false
+                }
+              },
+              "keys": [
+                {
+                  "name": "tenure_bucket",
+                  "index": 0.0,
+                  "aggr": "sum"
+                }
+              ],
+              "groups": [],
+              "values": [
+                {
+                  "name": "Churn",
+                  "index": 1.0,
+                  "aggr": "sum"
+                }
+              ]
+            }
+          }
+        },
+        "enabled": true,
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "tenure_bucket\tChurn\tn\n0-11\tYes\t999\n0-11\tNo\t1070\n12-23\tNo\t738\n12-23\tYes\t309\n24-47\tYes\t339\n24-47\tNo\t1285\n48+\tNo\t2081\n48+\tYes\t222\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d14"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d15"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797023989520_1988752230",
+      "id": "paragraph_1797023989520_1988752230",
+      "dateCreated": "2026-12-11 21:19:49.520",
+      "dateStarted": "2026-12-11 21:22:53.208",
+      "dateFinished": "2026-12-11 21:22:54.908",
+      "status": "FINISHED"
+    }
+  ],
+  "name": "02_Data_Exploration",
+  "id": "2NC1EFJM6",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.12.0",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {
+    "isRunning": false
+  }
+}

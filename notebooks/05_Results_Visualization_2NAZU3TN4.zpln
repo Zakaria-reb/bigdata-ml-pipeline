@@ -1,0 +1,333 @@
+{
+  "paragraphs": [
+    {
+      "text": "%spark.sql\r\nSELECT model_name,\r\n       ROUND(accuracy, 3)        AS accuracy,\r\n       ROUND(precision_churn, 3) AS precision_churn,\r\n       ROUND(recall_churn, 3)    AS recall_churn,\r\n       ROUND(f1_churn, 3)        AS f1_churn,\r\n       ROUND(auc, 3)             AS auc,\r\n       ROUND(train_time_sec, 1)  AS train_time_sec,\r\n       run_ts\r\nFROM telco_db.model_metrics\r\nWHERE run_ts \u003d (SELECT MAX(run_ts) FROM telco_db.model_metrics)\r\nORDER BY f1_churn DESC",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 22:16:01.721",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true,
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "model_name\taccuracy\tprecision_churn\trecall_churn\tf1_churn\tauc\ttrain_time_sec\trun_ts\nLogistic Regression\t0.807\t0.686\t0.55\t0.611\t0.843\t4.2\t2026-12-11 22:07:23.554993\nDecision Tree\t0.788\t0.629\t0.556\t0.59\t0.807\t1.0\t2026-12-11 22:07:23.554993\nGBT\t0.797\t0.67\t0.512\t0.581\t0.841\t40.5\t2026-12-11 22:07:23.554993\nRandom Forest\t0.787\t0.713\t0.377\t0.493\t0.834\t2.7\t2026-12-11 22:07:23.554993\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d800"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d801"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d802"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797027098158_367182241",
+      "id": "paragraph_1797027098158_367182241",
+      "dateCreated": "2026-12-11 22:11:38.159",
+      "dateStarted": "2026-12-11 22:16:01.745",
+      "dateFinished": "2026-12-11 22:16:02.698",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.sql\nWITH latest AS (\n  SELECT * FROM telco_db.model_metrics\n  WHERE run_ts \u003d (SELECT MAX(run_ts) FROM telco_db.model_metrics)\n)\nSELECT model_name, \u0027Accuracy\u0027 AS metric, accuracy AS value FROM latest\nUNION ALL\nSELECT model_name, \u0027Precision (Churn)\u0027, precision_churn FROM latest\nUNION ALL\nSELECT model_name, \u0027Rappel (Churn)\u0027, recall_churn FROM latest\nUNION ALL\nSELECT model_name, \u0027F1 (Churn)\u0027, f1_churn FROM latest\nUNION ALL\nSELECT model_name, \u0027AUC\u0027, auc FROM latest",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 22:16:02.746",
+      "progress": 26,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true,
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "model_name\tmetric\tvalue\nLogistic Regression\tAccuracy\t0.8074349442379182\nDecision Tree\tAccuracy\t0.7881040892193308\nRandom Forest\tAccuracy\t0.787360594795539\nGBT\tAccuracy\t0.7970260223048327\nLogistic Regression\tPrecision (Churn)\t0.6858108108108109\nDecision Tree\tPrecision (Churn)\t0.6288343558282209\nRandom Forest\tPrecision (Churn)\t0.7128205128205128\nGBT\tPrecision (Churn)\t0.6702127659574468\nLogistic Regression\tRappel (Churn)\t0.5501355013550135\nDecision Tree\tRappel (Churn)\t0.5555555555555556\nRandom Forest\tRappel (Churn)\t0.37669376693766937\nGBT\tRappel (Churn)\t0.5121951219512195\nLogistic Regression\tF1 (Churn)\t0.6105263157894737\nDecision Tree\tF1 (Churn)\t0.5899280575539569\nRandom Forest\tF1 (Churn)\t0.49290780141843965\nGBT\tF1 (Churn)\t0.5806451612903226\nLogistic Regression\tAUC\t0.8428281465191667\nDecision Tree\tAUC\t0.807433970856102\nRandom Forest\tAUC\t0.834105246790169\nGBT\tAUC\t0.8413218046114869\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d803"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d804"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d805"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d806"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d807"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797027158280_1696685798",
+      "id": "paragraph_1797027158280_1696685798",
+      "dateCreated": "2026-12-11 22:12:38.281",
+      "dateStarted": "2026-12-11 22:16:02.760",
+      "dateFinished": "2026-12-11 22:16:03.917",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.sql\nSELECT model_name,\n       ROUND(precision_churn, 3) AS precision_churn,\n       ROUND(recall_churn, 3)    AS recall_churn\nFROM telco_db.model_metrics\nWHERE run_ts \u003d (SELECT MAX(run_ts) FROM telco_db.model_metrics)",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 22:16:03.965",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true,
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "model_name\tprecision_churn\trecall_churn\nLogistic Regression\t0.686\t0.55\nDecision Tree\t0.629\t0.556\nRandom Forest\t0.713\t0.377\nGBT\t0.67\t0.512\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d808"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d809"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d810"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d811"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797027200609_415234949",
+      "id": "paragraph_1797027200609_415234949",
+      "dateCreated": "2026-12-11 22:13:20.611",
+      "dateStarted": "2026-12-11 22:16:03.981",
+      "dateFinished": "2026-12-11 22:16:04.551",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.sql\nSELECT model_name, ROUND(train_time_sec, 1) AS train_time_sec\nFROM telco_db.model_metrics\nWHERE run_ts \u003d (SELECT MAX(run_ts) FROM telco_db.model_metrics)\nORDER BY train_time_sec DESC",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 22:16:04.583",
+      "progress": 100,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true,
+        "editorSetting": {
+          "language": "sql",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "model_name\ttrain_time_sec\nGBT\t40.5\nLogistic Regression\t4.2\nRandom Forest\t2.7\nDecision Tree\t1.0\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d812"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d813"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d814"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797027208125_576677973",
+      "id": "paragraph_1797027208125_576677973",
+      "dateCreated": "2026-12-11 22:13:28.126",
+      "dateStarted": "2026-12-11 22:16:04.599",
+      "dateFinished": "2026-12-11 22:16:05.111",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.pyspark\nfrom pyspark.sql import functions as F\nm \u003d spark.table(\"telco_db.model_metrics\")\nlast \u003d m.filter(F.col(\"run_ts\") \u003d\u003d m.agg(F.max(\"run_ts\")).collect()[0][0])\nfor crit in [\"f1_churn\", \"auc\", \"accuracy\", \"recall_churn\"]:\n    best \u003d last.orderBy(F.desc(crit)).first()\n    print(\"Meilleur selon %-13s : %-20s (%.3f)\" % (crit, best[\"model_name\"], best[crit]))\nfastest \u003d last.orderBy(\"train_time_sec\").first()\nprint(\"Plus rapide                    : %-20s (%.1f s)\" % (fastest[\"model_name\"], fastest[\"train_time_sec\"]))",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 22:16:05.200",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {},
+        "enabled": true,
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "Meilleur selon f1_churn      : Logistic Regression  (0.611)\nMeilleur selon auc           : Logistic Regression  (0.843)\nMeilleur selon accuracy      : Logistic Regression  (0.807)\nMeilleur selon recall_churn  : Decision Tree        (0.556)\nPlus rapide                    : Decision Tree        (1.0 s)\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d815"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d816"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d817"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d818"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d819"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d820"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d821"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797027268369_950128676",
+      "id": "paragraph_1797027268369_950128676",
+      "dateCreated": "2026-12-11 22:14:28.369",
+      "dateStarted": "2026-12-11 22:16:05.222",
+      "dateFinished": "2026-12-11 22:16:07.324",
+      "status": "FINISHED"
+    }
+  ],
+  "name": "05_Results_Visualization",
+  "id": "2NAZU3TN4",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.12.0",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {
+    "isRunning": false
+  }
+}

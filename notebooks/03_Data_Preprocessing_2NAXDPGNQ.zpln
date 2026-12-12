@@ -1,0 +1,264 @@
+{
+  "paragraphs": [
+    {
+      "text": "%spark.pyspark\r\nfrom pyspark.sql import functions as F\r\n\r\nraw \u003d spark.table(\"telco_db.customers_raw\").filter(F.col(\"customerID\") !\u003d \"customerID\")\r\n\r\n# Vérification avant imputation : ces clients doivent avoir tenure \u003d 0\r\nz.show(raw.filter(F.trim(F.col(\"TotalCharges\")) \u003d\u003d \"\").select(\"customerID\", \"tenure\", \"TotalCharges\"))",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 21:46:16.826",
+      "progress": 100,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {
+          "0": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": true,
+              "setting": {},
+              "keys": [],
+              "groups": [],
+              "values": []
+            }
+          }
+        },
+        "enabled": true,
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TABLE",
+            "data": "customerID\ttenure\tTotalCharges\n4472-LVYGI\t0\t \n3115-CZMZD\t0\t \n5709-LVOEQ\t0\t \n4367-NUYAO\t0\t \n1371-DWPAZ\t0\t \n7644-OMVMY\t0\t \n3213-VVOLG\t0\t \n2520-SGTTA\t0\t \n2923-ARZLG\t0\t \n4075-WKNIU\t0\t \n2775-SEFEE\t0\t \n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d38"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797024638665_141322695",
+      "id": "paragraph_1797024638665_141322695",
+      "dateCreated": "2026-12-11 21:30:38.665",
+      "dateStarted": "2026-12-11 21:46:16.857",
+      "dateFinished": "2026-12-11 21:46:17.685",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.pyspark\ndf \u003d (raw.dropDuplicates([\"customerID\"])\n  .withColumn(\"SeniorCitizen\", F.col(\"SeniorCitizen\").cast(\"int\"))\n  .withColumn(\"tenure\", F.col(\"tenure\").cast(\"int\"))\n  .withColumn(\"MonthlyCharges\", F.col(\"MonthlyCharges\").cast(\"double\"))\n  .withColumn(\"TotalCharges\",\n      F.when(F.trim(F.col(\"TotalCharges\")) \u003d\u003d \"\", None)\n       .otherwise(F.col(\"TotalCharges\")).cast(\"double\"))\n  .fillna({\"TotalCharges\": 0.0})\n  .withColumn(\"label\", F.when(F.col(\"Churn\") \u003d\u003d \"Yes\", 1.0).otherwise(0.0))\n  .drop(\"Churn\"))\n\ntarget_cols \u003d spark.table(\"telco_db.customers_clean\").columns\ndf \u003d df.select(*target_cols)\ndf.write.mode(\"overwrite\").insertInto(\"telco_db.customers_clean\")\n\nclean \u003d spark.table(\"telco_db.customers_clean\")\nprint(\"lignes :\", clean.count())\nz.show(clean.groupBy(\"label\").count())",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 21:46:17.757",
+      "progress": 50,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {
+          "1": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": true,
+              "setting": {},
+              "keys": [],
+              "groups": [],
+              "values": []
+            }
+          }
+        },
+        "enabled": true,
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "lignes : 7043\n"
+          },
+          {
+            "type": "TABLE",
+            "data": "label\tcount\n0.0\t5174\n1.0\t1869\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d39"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d40"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d41"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d42"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d43"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d44"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797024664081_1179841840",
+      "id": "paragraph_1797024664081_1179841840",
+      "dateCreated": "2026-12-11 21:31:04.081",
+      "dateStarted": "2026-12-11 21:46:17.775",
+      "dateFinished": "2026-12-11 21:46:21.808",
+      "status": "FINISHED"
+    },
+    {
+      "text": "%spark.pyspark\nclean \u003d spark.table(\"telco_db.customers_clean\")\nclean.printSchema()\nz.show(clean.select([F.sum(F.col(c).isNull().cast(\"int\")).alias(c) for c in clean.columns]))\nprint(\"TotalCharges \u003d 0 :\", clean.filter(F.col(\"TotalCharges\") \u003d\u003d 0).count(),\n      \"| dont tenure \u003d 0 :\", clean.filter((F.col(\"TotalCharges\") \u003d\u003d 0) \u0026 (F.col(\"tenure\") \u003d\u003d 0)).count())\nz.show(clean.select(\"tenure\", \"MonthlyCharges\", \"TotalCharges\").describe())",
+      "user": "anonymous",
+      "dateUpdated": "2026-12-11 21:46:21.840",
+      "progress": 0,
+      "config": {
+        "colWidth": 12.0,
+        "fontSize": 9.0,
+        "results": {
+          "3": {
+            "graph": {
+              "mode": "table",
+              "height": 300.0,
+              "optionOpen": true,
+              "setting": {},
+              "keys": [],
+              "groups": [],
+              "values": []
+            }
+          }
+        },
+        "enabled": true,
+        "editorSetting": {
+          "language": "python",
+          "editOnDblClick": false,
+          "completionKey": "TAB",
+          "completionSupport": true
+        }
+      },
+      "settings": {
+        "params": {},
+        "forms": {}
+      },
+      "results": {
+        "code": "SUCCESS",
+        "msg": [
+          {
+            "type": "TEXT",
+            "data": "root\n |-- customerid: string (nullable \u003d true)\n |-- gender: string (nullable \u003d true)\n |-- seniorcitizen: integer (nullable \u003d true)\n |-- partner: string (nullable \u003d true)\n |-- dependents: string (nullable \u003d true)\n |-- tenure: integer (nullable \u003d true)\n |-- phoneservice: string (nullable \u003d true)\n |-- multiplelines: string (nullable \u003d true)\n |-- internetservice: string (nullable \u003d true)\n |-- onlinesecurity: string (nullable \u003d true)\n |-- onlinebackup: string (nullable \u003d true)\n |-- deviceprotection: string (nullable \u003d true)\n |-- techsupport: string (nullable \u003d true)\n |-- streamingtv: string (nullable \u003d true)\n |-- streamingmovies: string (nullable \u003d true)\n |-- contract: string (nullable \u003d true)\n |-- paperlessbilling: string (nullable \u003d true)\n |-- paymentmethod: string (nullable \u003d true)\n |-- monthlycharges: double (nullable \u003d true)\n |-- totalcharges: double (nullable \u003d true)\n |-- label: double (nullable \u003d true)\n\n"
+          },
+          {
+            "type": "TABLE",
+            "data": "customerid\tgender\tseniorcitizen\tpartner\tdependents\ttenure\tphoneservice\tmultiplelines\tinternetservice\tonlinesecurity\tonlinebackup\tdeviceprotection\ttechsupport\tstreamingtv\tstreamingmovies\tcontract\tpaperlessbilling\tpaymentmethod\tmonthlycharges\ttotalcharges\tlabel\n0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\n"
+          },
+          {
+            "type": "TEXT",
+            "data": "\nTotalCharges \u003d 0 : 11 | dont tenure \u003d 0 : 11\n"
+          },
+          {
+            "type": "TABLE",
+            "data": "summary\ttenure\tMonthlyCharges\tTotalCharges\ncount\t7043\t7043\t7043\nmean\t32.37114865824223\t64.7616924605992\t2279.7343035638196\nstddev\t24.559481023094428\t30.090047097678532\t2266.7944696890218\nmin\t0\t18.25\t0.0\nmax\t72\t118.75\t8684.8\n"
+          }
+        ]
+      },
+      "apps": [],
+      "runtimeInfos": {
+        "jobUrl": {
+          "propertyName": "jobUrl",
+          "label": "SPARK JOB",
+          "tooltip": "View in Spark web UI",
+          "group": "spark",
+          "values": [
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d45"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d46"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d47"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d48"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d49"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d50"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d51"
+            },
+            {
+              "jobUrl": "http://497009715b41:4040/jobs/job?id\u003d52"
+            }
+          ],
+          "interpreterSettingId": "spark"
+        }
+      },
+      "progressUpdateIntervalMs": 500,
+      "jobName": "paragraph_1797025074995_694642097",
+      "id": "paragraph_1797025074995_694642097",
+      "dateCreated": "2026-12-11 21:37:54.995",
+      "dateStarted": "2026-12-11 21:46:21.895",
+      "dateFinished": "2026-12-11 21:46:25.635",
+      "status": "FINISHED"
+    }
+  ],
+  "name": "03_Data_Preprocessing",
+  "id": "2NAXDPGNQ",
+  "defaultInterpreterGroup": "spark",
+  "version": "0.12.0",
+  "noteParams": {},
+  "noteForms": {},
+  "angularObjects": {},
+  "config": {
+    "isZeppelinNotebookCronEnable": false
+  },
+  "info": {
+    "isRunning": true
+  }
+}

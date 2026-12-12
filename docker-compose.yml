@@ -1,50 +1,88 @@
 name: bigdata-ml
+
 services:
   namenode:
     image: apache/hadoop:3
     container_name: namenode
     hostname: namenode
     command: ["hdfs", "namenode"]
-    ports: ["9870:9870"]
-    env_file: ./config/hadoop.env
+    ports:
+      - "9870:9870"
+    env_file:
+      - ./config/hadoop.env
     environment:
-      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"
+      ENSURE_NAMENODE_DIR: /tmp/hadoop-root/dfs/name
     volumes:
       - ./data:/data
+
   datanode:
     image: apache/hadoop:3
     container_name: datanode
     command: ["hdfs", "datanode"]
-    env_file: ./config/hadoop.env
-    depends_on: [namenode]
+    env_file:
+      - ./config/hadoop.env
+    depends_on:
+      - namenode
+
   metastore:
     image: apache/hive:3.1.3
     container_name: metastore
+    user: root
     environment:
       SERVICE_NAME: metastore
-    ports: ["9083:9083"]
+      DB_DRIVER: derby
+      IS_RESUME: "true"
+      SERVICE_OPTS: "-Xmx512m"
+    ports:
+      - "9083:9083"
     volumes:
-      - ./config/hive-site.xml:/opt/hive/conf/hive-site.xml
-    depends_on: [namenode]
+      - metastore-db:/opt/hive/data
+      - ./config/hive-site.xml:/opt/hive/conf/hive-site.xml:ro
+    depends_on:
+      - namenode
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/9083'"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
+
   hiveserver2:
     image: apache/hive:3.1.3
     container_name: hiveserver2
     environment:
       SERVICE_NAME: hiveserver2
+      DB_DRIVER: derby
       IS_RESUME: "true"
-      SERVICE_OPTS: "-Dhive.metastore.uris=thrift://metastore:9083"
-    ports: ["10000:10000", "10002:10002"]
+      SERVICE_OPTS: "-Xmx768m"
+    ports:
+      - "10000:10000"
+      - "10002:10002"
     volumes:
-      - ./config/hive-site.xml:/opt/hive/conf/hive-site.xml
+      - ./config/hive-site.xml:/opt/hive/conf/hive-site.xml:ro
       - ./hive:/opt/scripts/hive:ro
-    depends_on: [metastore]
+    depends_on:
+      metastore:
+        condition: service_healthy
+
   zeppelin:
     image: apache/zeppelin:0.12.0
     container_name: zeppelin
-    ports: ["8080:8080", "4040:4040"]
+    ports:
+      - "8081:8080"
+      - "4040:4040"
     environment:
       SPARK_HOME: /opt/spark
+      HADOOP_USER_NAME: root
     volumes:
       - ./tools/spark-3.5.3-bin-hadoop3:/opt/spark
       - ./notebooks:/opt/zeppelin/notebook
-    depends_on: [hiveserver2]
+    depends_on:
+      - hiveserver2
+
+networks:
+  default:
+    name: bigdata-ml-net
+
+volumes:
+  metastore-db:
